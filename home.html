@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Github Issue Tracker | Home</title>
+  <!-- Daisy + TailwindCSS -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- CSS link with Favicon -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="assets/github-logo.png" type="image/x-icon">
+  <!-- Google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="bg-base-100 shadow-sm">
+    <div class="w-full sm:w-11/12 mx-auto navbar px-1 sm:px-5">
+      <div class="navbar-start">
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+            </svg>
+          </div>
+          <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+            <li><a>Item 1</a></li>
+            <li>
+              <a>Parent</a>
+              <ul class="p-2">
+                <li><a>Submenu 1</a></li>
+                <li><a>Submenu 2</a></li>
+              </ul>
+            </li>
+            <li><a>Item 3</a></li>
+          </ul>
+        </div>
+        <a class="btn btn-ghost space-x-1 sm:space-x-2 text-xl">
+          <img class="w-[20px]" src="assets/github-logo.png" alt="">
+          <span class="text-base md:text-xl">GitHub Issues Tracker</span>
+        </a>
+      </div>
+      <div class="navbar-end hidden lg:flex">
+        <div class="join space-x-4">
+          <div>
+            <label class="input validator join-item">
+              <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </g>
+              </svg>
+              <input type="email" placeholder="Search issues..." required />
+            </label>
+          </div>
+          <button class="btn btn-primary join-item gap-2">
+            <span class="text-2xl">+</span>
+            New Issue</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <script src="script/home.js"></script>
+</body>
+
+</html>
