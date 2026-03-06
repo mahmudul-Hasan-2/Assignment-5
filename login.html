@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Github Issue Tracker | Login</title>
+  <!-- Daisy + TailwindCSS -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- CSS link with Favicon -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="assets/github-logo.png" type="image/x-icon">
+  <!-- Google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-[#F8FAFC]">
+
+  <!-- Logo -->
+  <section class="max-w-md py-10 bg-white mx-auto h-3/4 my-20 px-2 shadow-md rounded-md">
+    <div class="w-11/12 mx-auto space-y-5">
+      <div class="space-y-5 text-center">
+        <img class="mx-auto" src="assets/github-logo.png" alt="">
+        <div>
+          <h2 class="text-2xl font-bold">GitHub Issues Tracker</h2>
+          <p>Sign in to manage your issues</p>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <fieldset class="fieldset space-y-1">
+          <div class="space-y-1">
+            <legend class="text-base font-medium">Username</legend>
+            <input id="nameInput" type="text" class="input w-full" placeholder="Enter Username" />
+            <p class="text-[#4A00FF] text-base">Default: admin</p>
+          </div>
+          <div class="space-y-1">
+            <legend class="text-base font-medium">Password</legend>
+            <input id="passwordInput" type="text" class="input w-full" placeholder="Enter Password" />
+            <p class="text-[#4A00FF] text-base">Default: admin123</p>
+          </div>
+        </fieldset>
+        <button class="btn btn-primary w-full" id="loginBtn">Sign In</button>
+      </div>
+      <div class="flex flex-col w-full border-opacity-50">
+        <div class="divider text-gray-400 font-medium">OR</div>
+      </div>
+
+      <div class="text-center space-y-4">
+        <p>Demo Credentials:</p>
+        <h2 class="font-bold">Username: <span class="font-medium">admin</span> <br>
+          Password: <span class="font-medium">admin123</span></h2>
+      </div>
+    </div>
+  </section>
+
+  <script src="script/script.js"></script>
+</body>
+
+</html>
