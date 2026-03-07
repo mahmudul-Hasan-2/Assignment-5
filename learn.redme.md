@@ -12,7 +12,7 @@
 
 # 4. What is an arrow function?
 
-* Arrow Function is a short way to write a function like const displayReferendumResult = () => {} that the way to write a arrow function.
+* Arrow Function is a short way to write a function like const displayReferendumResult = () => {} that the way to write a arrow function and that's a powerful tools of ES6.
 
 # 5. What are template literals?
 
