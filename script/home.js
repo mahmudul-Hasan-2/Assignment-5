@@ -1,0 +1,109 @@
+document.getElementById('search-btn').addEventListener('click', () => {
+  const searchInput = document.getElementById('search-input');
+  const value = searchInput.value.trim().toLowerCase();
+
+  fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${value}`)
+    .then(response => response.json())
+    .then(data => {
+      removeBtn();
+      const allIssues = data.data;
+      let filteringCards = allIssues.filter(allIssue => {
+        let finding = allIssue.title.toLowerCase().includes(value.toLowerCase());
+        return finding;
+      });
+      displayLessons(filteringCards);
+    })
+
+  searchInput.value = "";
+})
+
+
+const createElement = (arr) => {
+  let htmlElement = arr.map(el => `<span class="btn btn-soft btn-warning">${el}</span>`);
+  return htmlElement.join(' ');
+}
+
+const activeBtn = (id) => {
+  let clickedBtn = document.getElementById(id);
+  clickedBtn.classList.add('active');
+}
+
+const removeBtn = () => {
+  let allButtons = document.querySelectorAll('.activeBtn');
+  allButtons.forEach(btn => {
+    btn.classList.remove('active');
+  });
+}
+
+let allIssue = [];
+
+const loadLessons = () => {
+  fetch('https://phi-lab-server.vercel.app/api/v1/lab/issues')
+    .then(response => response.json())
+    .then(data => {
+      displayLessons(data.data);
+      allIssue = data.data;
+    });
+}
+
+const buttonClick = (id) => {
+  if (id === "all") {
+    removeBtn();
+    displayLessons(allIssue);
+    activeBtn('active-all');
+  } else if (id === "open") {
+    removeBtn();
+    const openIssue = allIssue.filter(item => item.status === "open");
+    displayLessons(openIssue);
+    activeBtn('active-open');
+  } else {
+    removeBtn();
+    const closeIssue = allIssue.filter(item => item.status === "closed");
+    displayLessons(closeIssue);
+    activeBtn('active-closed');
+  }
+}
+
+const displayLessons = (lessons) => {
+  const allContainer = document.getElementById('all-container');
+  allContainer.innerHTML = "";
+  const count = document.getElementById('count');
+  count.innerText = lessons.length;
+
+  lessons.forEach(lesson => {
+    const newBox = document.createElement('div');
+    if (lesson.status === "open") {
+      newBox.classList.add('border-top-green');
+    }
+    if (lesson.status === "closed") {
+      newBox.classList.add('border-top-red');
+    }
+    newBox.innerHTML = `
+    <div onclick="displayModal()" class="p-4 w-full bg-white shadow-sm space-y-4 h-full">
+    <div class="flex items-center">
+    <button class="py-1 bg-red-200 text-red-700 px-8 rounded-full text-xs">${lesson.priority}</button>
+    </div>
+    <div class="space-y-2">
+    <h2 class="font-bold">${lesson.title}</h2>
+    <p class="text-xs">${lesson.description}</p>
+    </div>
+    
+    <div class="flex space-x-2">
+    <div class="space-x-2 space-y-2">${createElement(lesson.labels)}</div>
+    </div>
+        
+    <hr class="border-1 border-[#33333338] col-span-full">
+        
+        <div class="space-y-2">
+        <p class="text-[#64748B]">#${lesson.id}
+        by ${lesson.author
+      }</p>
+        <p class="text-[#64748B]">1/15/2024</p>
+        </div>
+        </div>
+        `
+    allContainer.append(newBox);
+  })
+};
+
+loadLessons();

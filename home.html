@@ -64,12 +64,12 @@
                   <path d="m21 21-4.3-4.3"></path>
                 </g>
               </svg>
-              <input type="email" placeholder="Search issues..." required />
+              <input type="email" placeholder="Search issues..." required id="search-input" />
             </label>
           </div>
-          <button class="btn btn-primary join-item gap-2">
-            <span class="text-2xl">+</span>
-            New Issue</button>
+          <button class="btn btn-primary join-item gap-2" id="search-btn">
+            Search
+          </button>
         </div>
       </div>
     </div>
@@ -77,19 +77,19 @@
 
   <section
     class="p-5 bg-white shadow-sm rounded-lg flex justify-start items-center flex-wrap gap-4 max-w-6xl mx-auto my-10">
-    <button class="btn">All</button>
-    <button class="btn">Open</button>
-    <button class="btn">Closed</button>
+    <button id="active-all" class="activeBtn btn w-full sm:w-[10%] active" onclick="buttonClick('all')">All</button>
+    <button id="active-open" class="activeBtn btn w-full sm:w-[10%]" onclick="buttonClick('open')">Open</button>
+    <button id="active-closed" class="activeBtn btn w-full sm:w-[10%]" onclick="buttonClick('closed')">Closed</button>
   </section>
 
   <section
     class="max-w-6xl mx-auto flex items-center justify-between flex-wrap p-5 bg-white shadow-sm rounded-lg space-y-2">
-    <div class="flex items-cente flex-wrap gap-3 space-y-2">
-      <div class="p-2 bg-[#ECE4FF] rounded-full">
+    <div class="flex items-center flex-wrap gap-3 space-y-2">
+      <div class="p-2 bg-[#ECE4FF] rounded-full flex items-center justify-center">
         <img src="assets/Aperture.png" alt="">
       </div>
       <div class="space-y-2">
-        <h2 class="font-bold"><span id="count">50</span> Issues</h2>
+        <h2 class="font-bold"><span id="count">0</span> Issues</h2>
         <p class="text-sm md:text-lg">Track and manage your project issues</p>
       </div>
     </div>
@@ -106,6 +106,25 @@
     </div>
   </section>
 
+  <section class="max-w-6xl mx-auto mt-6 p-5 bg-white shadow-sm rounded-lg space-y-2" id="main-container">
+    <div id="all-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 ">
+
+    </div>
+  </section>
+
+  <!-- Open the modal using ID.showModal() method -->
+  <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box">
+      <h3 class="text-lg font-bold">Hello!</h3>
+      <p class="py-4">Press ESC key or click the button below to close</p>
+      <div class="modal-action">
+        <form method="dialog">
+          <!-- if there is a button in form, it will close the modal -->
+          <button class="btn">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script/home.js"></script>
 </body>
