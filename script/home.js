@@ -16,6 +16,24 @@ document.getElementById('search-btn').addEventListener('click', () => {
 
   searchInput.value = "";
 })
+document.getElementById('search-btn2').addEventListener('click', () => {
+  const searchInput = document.getElementById('search-input2');
+  const value = searchInput.value.trim().toLowerCase();
+
+  fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${value}`)
+    .then(response => response.json())
+    .then(data => {
+      removeBtn();
+      const allIssues = data.data;
+      let filteringCards = allIssues.filter(allIssue => {
+        let finding = allIssue.title.toLowerCase().includes(value.toLowerCase());
+        return finding;
+      });
+      displayLessons(filteringCards);
+    })
+
+  searchInput.value = "";
+})
 
 const loadModalDetails = (id) => {
   fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`)
@@ -25,9 +43,6 @@ const loadModalDetails = (id) => {
 
 const displayModal = (details) => {
   const issueContainer = document.getElementById('issue-container');
-  if (details.status === "open") {
-    details.status === "opened";
-  }
   issueContainer.innerHTML = `
         <div class="space-y-2">
           <div>
@@ -43,18 +58,17 @@ const displayModal = (details) => {
         <div class="">${createElement(details.labels)}</div>
 
         <div>
-          <p class="text-xs">The navigation menu doesn't collapse properly on mobile devices. Need to fix the responsive
-            behavior.</p>
+          <p class="text-xs">${details.description}</p>
         </div>
 
         <div class="p-4 bg-[#F8FAFC] grid grid-cols-2">
           <div class="space-y-1">
             <p>Assignee:</p>
-            <p class="font-bold">Fahim Ahmed</p>
+            <p class="font-bold">${details.author}</p>
           </div>
           <div class="space-y-1">
             <p >Priority:</p>
-            <span class="px-4 text-xs text-white py-1 bg-yellow-800 rounded-full">HIGH</span>
+            <span class="px-4 text-xs text-white py-1 bg-yellow-800 rounded-full">${details.priority}</span>
           </div>
         </div>
   `
