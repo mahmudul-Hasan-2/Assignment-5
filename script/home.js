@@ -1,6 +1,9 @@
 document.getElementById('search-btn').addEventListener('click', () => {
   const searchInput = document.getElementById('search-input');
   const value = searchInput.value.trim().toLowerCase();
+  if (value.length === 0) {
+    return
+  }
 
   manageSpinner(true)
 
@@ -13,7 +16,7 @@ document.getElementById('search-btn').addEventListener('click', () => {
         let finding = allIssue.title.toLowerCase().includes(value.toLowerCase());
         return finding;
       });
-      displayLessons(filteringCards);
+      displayIssues(filteringCards);
     })
 
   setTimeout(() => {
@@ -47,7 +50,7 @@ document.getElementById('search-btn2').addEventListener('click', () => {
         let finding = allIssue.title.toLowerCase().includes(value.toLowerCase());
         return finding;
       });
-      displayLessons(filteringCards);
+      displayIssues(filteringCards);
     })
   setTimeout(() => {
     manageSpinner(false)
@@ -81,14 +84,14 @@ const displayModal = (details) => {
           <p class="text-xs">${details.description}</p>
         </div>
 
-        <div class="p-4 bg-[#F8FAFC] grid grid-cols-2 gap-2">
-          <div class="space-y-1">
+        <div class="p-4 bg-[#F8FAFC] grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="space-y-1 flex md:block space-x-1">
             <p>Assignee:</p>
             <p class="font-bold">${details.author}</p>
           </div>
-          <div class="space-y-1">
+          <div class="space-y-1  flex md:block space-x-1">
             <p >Priority:</p>
-            <span class="px-4 text-xs text-white py-1 bg-yellow-800 rounded-full">${details.priority}</span>
+            <span class="px-4 text-xs py-1 bg-red-200 text-red-700 rounded-full">${details.priority}</span>
           </div>
         </div>
   `
@@ -117,19 +120,19 @@ let allIssue = [];
 const buttonClick = (id) => {
   if (id === "all") {
     removeBtn();
-    displayLessons(allIssue);
+    displayIssues(allIssue);
     activeBtn('active-all');
     manageSpinner(true)
   } else if (id === "open") {
     removeBtn();
     const openIssue = allIssue.filter(item => item.status === "open");
-    displayLessons(openIssue);
+    displayIssues(openIssue);
     activeBtn('active-open');
     manageSpinner(true)
   } else {
     removeBtn();
     const closeIssue = allIssue.filter(item => item.status === "closed");
-    displayLessons(closeIssue);
+    displayIssues(closeIssue);
     activeBtn('active-closed');
     manageSpinner(true)
   }
@@ -143,18 +146,18 @@ const loadLessons = () => {
   fetch('https://phi-lab-server.vercel.app/api/v1/lab/issues')
     .then(response => response.json())
     .then(data => {
-      displayLessons(data.data);
+      displayIssues(data.data);
       allIssue = data.data;
     });
 }
 
-const displayLessons = (lessons) => {
+const displayIssues = (Issues) => {
   const allContainer = document.getElementById('all-container');
   allContainer.innerHTML = "";
   const count = document.getElementById('count');
-  count.innerText = lessons.length;
+  count.innerText = Issues.length;
 
-  lessons.forEach(lesson => {
+  Issues.forEach(lesson => {
     const newBox = document.createElement('div');
     if (lesson.status === "open") {
       newBox.classList.add('border-top-green');
@@ -165,7 +168,6 @@ const displayLessons = (lessons) => {
     newBox.innerHTML = `
     <div onclick="loadModalDetails(${lesson.id})" class="p-4 w-full bg-white shadow-sm space-y-4 h-full">
     <div class="flex items-center">
-    <button class="py-1 bg-red-200 text-red-700 px-8 rounded-full text-xs">${lesson.priority}</button>
     </div>
     <div class="space-y-2">
     <h2 class="font-bold">${lesson.title}</h2>
@@ -182,7 +184,7 @@ const displayLessons = (lessons) => {
         <p class="text-[#64748B]">#${lesson.id}
         by ${lesson.author
       }</p>
-        <p class="text-[#64748B]">1/15/2024</p>
+        <p class="text-[#64748B]">${lesson.createdAt}</p>
         </div>
         </div>
         `

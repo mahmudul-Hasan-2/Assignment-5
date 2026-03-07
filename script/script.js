@@ -1,7 +1,7 @@
 document.getElementById('loginBtn').addEventListener('click', () => {
   const nameInput = getValue('nameInput').trim();
   if (nameInput === "") {
-    alert("Write your Name First");
+    alert("Write your Name");
     return;
   }
   if (nameInput !== "admin") {
@@ -10,7 +10,7 @@ document.getElementById('loginBtn').addEventListener('click', () => {
   }
   const passwordInput = getValue('passwordInput');
   if (passwordInput === "") {
-    alert('Write your password first')
+    alert('Write your password')
   }
   if (passwordInput === "admin123") {
     location.assign('../home.html');

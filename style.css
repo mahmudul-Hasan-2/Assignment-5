@@ -3,12 +3,12 @@
 }
 
 .border-top-green {
-  border-top: 3px solid green;
+  border-top: 5px solid green;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
 }
 .border-top-red {
-  border-top: 3px solid blueviolet;
+  border-top: 5px solid blueviolet;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
 }
