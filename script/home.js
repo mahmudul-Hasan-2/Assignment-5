@@ -17,13 +17,52 @@ document.getElementById('search-btn').addEventListener('click', () => {
   searchInput.value = "";
 })
 
-const displayModal = () => {
+const loadModalDetails = (id) => {
+  fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`)
+    .then(res => res.json())
+    .then(data => displayModal(data.data));
+}
 
+const displayModal = (details) => {
+  const issueContainer = document.getElementById('issue-container');
+  if (details.status === "open") {
+    details.status === "opened";
+  }
+  issueContainer.innerHTML = `
+        <div class="space-y-2">
+          <div>
+            <h2 class="text-2xl font-bold">${details.title}</h2>
+          </div>
+          <div class="flex items-center space-x-7 space-y-2 flex-wrap">
+            <span class="p-1 px-2 text-xs text-white bg-yellow-500 rounded-full">${details.status}</span>
+            <li class="text-xs">Opened by ${details.author}</li>
+            <li class="text-xs">${details.createdAt}</li>
+          </div>
+        </div>
+
+        <div class="">${createElement(details.labels)}</div>
+
+        <div>
+          <p class="text-xs">The navigation menu doesn't collapse properly on mobile devices. Need to fix the responsive
+            behavior.</p>
+        </div>
+
+        <div class="p-4 bg-[#F8FAFC] grid grid-cols-2">
+          <div class="space-y-1">
+            <p>Assignee:</p>
+            <p class="font-bold">Fahim Ahmed</p>
+          </div>
+          <div class="space-y-1">
+            <p >Priority:</p>
+            <span class="px-4 text-xs text-white py-1 bg-yellow-800 rounded-full">HIGH</span>
+          </div>
+        </div>
+  `
   document.getElementById('issue_modal').showModal();
 }
 
 const createElement = (arr) => {
-  let htmlElement = arr.map(el => `<span class="btn btn-soft btn-warning">${el}</span>`);
+  let htmlElement = arr.map(el => `<span class="px-3 py-2 rounded-full bg-yellow-500 text-white text-xs">${el}</span>`);
   return htmlElement.join(' ');
 }
 
@@ -83,7 +122,7 @@ const displayLessons = (lessons) => {
       newBox.classList.add('border-top-red');
     }
     newBox.innerHTML = `
-    <div onclick="displayModal()" class="p-4 w-full bg-white shadow-sm space-y-4 h-full">
+    <div onclick="loadModalDetails(${lesson.id})" class="p-4 w-full bg-white shadow-sm space-y-4 h-full">
     <div class="flex items-center">
     <button class="py-1 bg-red-200 text-red-700 px-8 rounded-full text-xs">${lesson.priority}</button>
     </div>
@@ -93,7 +132,7 @@ const displayLessons = (lessons) => {
     </div>
     
     <div class="flex space-x-2">
-    <div class="space-x-2 space-y-2">${createElement(lesson.labels)}</div>
+    <div class=" gap-2 flex-wrap">${createElement(lesson.labels)}</div>
     </div>
         
     <hr class="border-1 border-[#33333338] col-span-full">
