@@ -17,6 +17,10 @@ document.getElementById('search-btn').addEventListener('click', () => {
   searchInput.value = "";
 })
 
+const displayModal = () => {
+
+  document.getElementById('issue_modal').showModal();
+}
 
 const createElement = (arr) => {
   let htmlElement = arr.map(el => `<span class="btn btn-soft btn-warning">${el}</span>`);
