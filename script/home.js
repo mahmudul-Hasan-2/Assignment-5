@@ -2,6 +2,8 @@ document.getElementById('search-btn').addEventListener('click', () => {
   const searchInput = document.getElementById('search-input');
   const value = searchInput.value.trim().toLowerCase();
 
+  manageSpinner(true)
+
   fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${value}`)
     .then(response => response.json())
     .then(data => {
@@ -14,12 +16,28 @@ document.getElementById('search-btn').addEventListener('click', () => {
       displayLessons(filteringCards);
     })
 
+  setTimeout(() => {
+    manageSpinner(false)
+  }, 2000);
+
   searchInput.value = "";
 })
+
+const manageSpinner = (status) => {
+  if (status === true) {
+    document.getElementById('spinner').classList.remove('hidden');
+    document.getElementById('main-container').classList.add('hidden');
+  } else {
+    document.getElementById('spinner').classList.add('hidden');
+    document.getElementById('main-container').classList.remove('hidden');
+  }
+}
+
 document.getElementById('search-btn2').addEventListener('click', () => {
   const searchInput = document.getElementById('search-input2');
   const value = searchInput.value.trim().toLowerCase();
 
+  manageSpinner(true)
   fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${value}`)
     .then(response => response.json())
     .then(data => {
@@ -31,7 +49,9 @@ document.getElementById('search-btn2').addEventListener('click', () => {
       });
       displayLessons(filteringCards);
     })
-
+  setTimeout(() => {
+    manageSpinner(false)
+  }, 2000);
   searchInput.value = "";
 })
 
@@ -49,7 +69,7 @@ const displayModal = (details) => {
             <h2 class="text-2xl font-bold">${details.title}</h2>
           </div>
           <div class="flex items-center space-x-7 space-y-2 flex-wrap">
-            <span class="p-1 px-2 text-xs text-white bg-yellow-500 rounded-full">${details.status}</span>
+            <span class="p-1 px-2 text-xs text-white bg-yellow-500 rounded-full" id="status-box">${details.status}</span>
             <li class="text-xs">Opened by ${details.author}</li>
             <li class="text-xs">${details.createdAt}</li>
           </div>
@@ -61,7 +81,7 @@ const displayModal = (details) => {
           <p class="text-xs">${details.description}</p>
         </div>
 
-        <div class="p-4 bg-[#F8FAFC] grid grid-cols-2">
+        <div class="p-4 bg-[#F8FAFC] grid grid-cols-2 gap-2">
           <div class="space-y-1">
             <p>Assignee:</p>
             <p class="font-bold">${details.author}</p>
@@ -94,31 +114,38 @@ const removeBtn = () => {
 
 let allIssue = [];
 
+const buttonClick = (id) => {
+  if (id === "all") {
+    removeBtn();
+    displayLessons(allIssue);
+    activeBtn('active-all');
+    manageSpinner(true)
+  } else if (id === "open") {
+    removeBtn();
+    const openIssue = allIssue.filter(item => item.status === "open");
+    displayLessons(openIssue);
+    activeBtn('active-open');
+    manageSpinner(true)
+  } else {
+    removeBtn();
+    const closeIssue = allIssue.filter(item => item.status === "closed");
+    displayLessons(closeIssue);
+    activeBtn('active-closed');
+    manageSpinner(true)
+  }
+  setTimeout(() => {
+    manageSpinner(false);
+  }, 2000);
+}
+
 const loadLessons = () => {
+  manageSpinner(true);
   fetch('https://phi-lab-server.vercel.app/api/v1/lab/issues')
     .then(response => response.json())
     .then(data => {
       displayLessons(data.data);
       allIssue = data.data;
     });
-}
-
-const buttonClick = (id) => {
-  if (id === "all") {
-    removeBtn();
-    displayLessons(allIssue);
-    activeBtn('active-all');
-  } else if (id === "open") {
-    removeBtn();
-    const openIssue = allIssue.filter(item => item.status === "open");
-    displayLessons(openIssue);
-    activeBtn('active-open');
-  } else {
-    removeBtn();
-    const closeIssue = allIssue.filter(item => item.status === "closed");
-    displayLessons(closeIssue);
-    activeBtn('active-closed');
-  }
 }
 
 const displayLessons = (lessons) => {
@@ -161,6 +188,9 @@ const displayLessons = (lessons) => {
         `
     allContainer.append(newBox);
   })
+  setTimeout(() => {
+    manageSpinner(false);
+  }, 2000);
 };
 
 loadLessons();
